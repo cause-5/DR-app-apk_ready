@@ -98,49 +98,14 @@ Upload a PDF and index it for the later chatbot step. NOT for users.
 ### `GET /api/chat/ask?question=...`
 Ask a question against the indexed PDF.
 
+--
+##Classification of stages
+<img width="467" height="112" alt="Screenshot 2026-12-28 at 6 52 11 PM" src="https://github.com/user-attachments/assets/51e6ccbd-f7aa-4f21-b30a-2dad4cf572e4" />
 
 
-## How to run on Mac in VS Code LOCAL
 
-### 1. Open Terminal
-cd to folder
-
-### 2. Create virtual environment
-```bash
-python3 -m venv .venv
-```
-
-### 3. Activate it
-```bash
-source .venv/bin/activate
-```
-
-You should now see `(.venv)` in the terminal.
-
-### 4. Install packages
-```bash
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 5. Start the backend
-```bash
-uvicorn app:app --reload
-```
-(Different for mac:  uvicorn app:app --host 0.0.0.0 --port 8000 --reload)
+https://github.com/user-attachments/assets/771fa9dd-6e86-4214-8ad6-00d6bb54e3b9
 
 
-### 6. Open Swagger docs
-In browser open:
 
-- http://127.0.0.1:8000/docs
-- http://127.0.0.1:8000/health
-- http://127.0.0.1:8000/api/model/info
-
-### 7. UI
-npx expo start once cd to frontend folder at seprate terminal
-
----
-
-
-Laisha Soni ©2026
+Copyright © 2026 by Laisha Soni
