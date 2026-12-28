@@ -102,8 +102,8 @@ Upload a PDF and index it for the later chatbot step. NOT for users.
 ### `GET /api/chat/ask?question=...`
 Ask a question against the indexed PDF.
 
---
-###Classification of stages
+---
+## Classification of stages
 <img width="467" height="112" alt="Screenshot 2026-12-28 at 6 52 11 PM" src="https://github.com/user-attachments/assets/51e6ccbd-f7aa-4f21-b30a-2dad4cf572e4" />
 
 
