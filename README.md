@@ -9,50 +9,6 @@ https://dr-render.onrender.com/docs
 ---
 Now runs on Render + EAS. expo. Go to https://dr-render.onrender.com/docs
 
-
-
-
-## How to run on Mac in VS Code LOCAL
-
-### 1. Open Terminal
-cd to folder
-
-### 2. Create virtual environment
-```bash
-python3 -m venv .venv
-```
-
-### 3. Activate it
-```bash
-source .venv/bin/activate
-```
-
-You should now see `(.venv)` in the terminal.
-
-### 4. Install packages
-```bash
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 5. Start the backend
-```bash
-uvicorn app:app --reload
-```
-(Different for mac:  uvicorn app:app --host 0.0.0.0 --port 8000 --reload)
-
-
-### 6. Open Swagger docs
-In browser open:
-
-- http://127.0.0.1:8000/docs
-- http://127.0.0.1:8000/health
-- http://127.0.0.1:8000/api/model/info
-
-### 7. UI
-npx expo start once cd to frontend folder at seprate terminal
-
----
 Docs; main tests
 **Expected outputs 
 **
@@ -141,6 +97,50 @@ Upload a PDF and index it for the later chatbot step. NOT for users.
 
 ### `GET /api/chat/ask?question=...`
 Ask a question against the indexed PDF.
+
+
+
+## How to run on Mac in VS Code LOCAL
+
+### 1. Open Terminal
+cd to folder
+
+### 2. Create virtual environment
+```bash
+python3 -m venv .venv
+```
+
+### 3. Activate it
+```bash
+source .venv/bin/activate
+```
+
+You should now see `(.venv)` in the terminal.
+
+### 4. Install packages
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 5. Start the backend
+```bash
+uvicorn app:app --reload
+```
+(Different for mac:  uvicorn app:app --host 0.0.0.0 --port 8000 --reload)
+
+
+### 6. Open Swagger docs
+In browser open:
+
+- http://127.0.0.1:8000/docs
+- http://127.0.0.1:8000/health
+- http://127.0.0.1:8000/api/model/info
+
+### 7. UI
+npx expo start once cd to frontend folder at seprate terminal
+
+---
 
 
 Laisha Soni ©2026
