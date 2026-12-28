@@ -1,11 +1,15 @@
+
+https://github.com/user-attachments/assets/771fa9dd-6e86-4214-8ad6-00d6bb54e3b9
+
 # DR-app
 End-to-end app providing early screening of diabetic retinopathy (DR), fully build and designed front end, AI chatbot assistance, FAQs, etc.
 The back-end shows mild, mod, and severe. But for the final app, there is only a binary classification. 
 
 
-~Weights + models are not part of this repo. Contact the author if you wish to see the model~
+Weights + models are not part of this repo. Contact the author if you wish to see the model
 
-https://dr-render.onrender.com/docs
+#https://dr-render.onrender.com/docs
+
 ---
 Now runs on Render + EAS. expo. Go to https://dr-render.onrender.com/docs
 
@@ -101,11 +105,6 @@ Ask a question against the indexed PDF.
 --
 ##Classification of stages
 <img width="467" height="112" alt="Screenshot 2026-12-28 at 6 52 11 PM" src="https://github.com/user-attachments/assets/51e6ccbd-f7aa-4f21-b30a-2dad4cf572e4" />
-
-
-
-https://github.com/user-attachments/assets/771fa9dd-6e86-4214-8ad6-00d6bb54e3b9
-
 
 
 Copyright © 2026 by Laisha Soni
