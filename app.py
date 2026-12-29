@@ -1,21 +1,17 @@
 from __future__ import annotations
 
-
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-
 
 from config import settings
 from schemas import AnalysisResponse
 from services.chat_service import SimplePdfRag
 from services.dr_service import DRPredictor
 from services.quality_service import QualityAssessor
-
 
 app = FastAPI(title=settings.app_name, version=settings.version)
 app.add_middleware(
@@ -30,8 +26,7 @@ app.add_middleware(
 quality_assessor = QualityAssessor()
 dr_predictor = DRPredictor()
 
-
-
+#simple health-check
 
 @app.get('/health')
 def health() -> dict:
@@ -45,10 +40,7 @@ def health() -> dict:
    }
 
 
-
-
-
-
+#Checks for model's weights
 @app.get('/api/model/info')
 def model_info() -> dict:
    return {
@@ -61,8 +53,7 @@ def model_info() -> dict:
    }
 
 
-
-
+#main analysis
 @app.post('/api/analyze', response_model=AnalysisResponse)
 async def analyze_retinal_image(file: UploadFile = File(...)):
    if not file.filename:
@@ -73,7 +64,7 @@ async def analyze_retinal_image(file: UploadFile = File(...)):
    if content_type not in settings.allowed_image_types:
        raise HTTPException(status_code=400, detail=f'Unsupported file type: {content_type}')
 
-   print("STAGE 1: Analysis request received")
+   print("STAGE 1: Analysis request received") #checkpoint prints for debuggging + sanity checks
 
    image_bytes = await file.read()
    print(f"STAGE 2: Image loaded, size={len(image_bytes)} bytes")
@@ -117,7 +108,7 @@ async def analyze_retinal_image(file: UploadFile = File(...)):
 
 
 
-
+#chatbot file already provided. Found at main>chatbot>DR.pdf
 @app.post('/api/chat/index-pdf')
 async def index_pdf(file: UploadFile = File(...)):
    if not file.filename or not file.filename.lower().endswith('.pdf'):
@@ -132,7 +123,7 @@ async def index_pdf(file: UploadFile = File(...)):
 
 pdf_rag = None
 
-
+#triggers chatbot
 @app.get("/api/chat/ask")
 def ask_pdf(question: str):
    global pdf_rag
